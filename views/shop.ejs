@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+<section class="page-hero compact">
+  <div class="container">
+    <p class="eyebrow">Lumora shop</p>
+    <h1>Browse premium everyday essentials</h1>
+  </div>
+</section>
+<section class="container py-5">
+  <form class="filter-bar" action="/products" method="get">
+    <input class="form-control" type="search" name="q" value="<%= query.q || '' %>" placeholder="Search products">
+    <select class="form-select" name="category">
+      <option value="">All categories</option>
+      <% categories.forEach((category) => { %>
+        <option value="<%= category %>" <%= query.category === category ? 'selected' : '' %>><%= category %></option>
+      <% }) %>
+    </select>
+    <input class="form-control" type="number" name="maxPrice" value="<%= query.maxPrice || '' %>" min="0" placeholder="Max price">
+    <select class="form-select" name="sort">
+      <option value="newest">Newest</option>
+      <option value="priceLow" <%= query.sort === 'priceLow' ? 'selected' : '' %>>Price low to high</option>
+      <option value="priceHigh" <%= query.sort === 'priceHigh' ? 'selected' : '' %>>Price high to low</option>
+      <option value="rating" <%= query.sort === 'rating' ? 'selected' : '' %>>Top rated</option>
+    </select>
+    <button class="btn btn-lumora" type="submit">Filter</button>
+  </form>
+  <div class="row g-4 mt-3">
+    <% if (products.length) { %>
+      <% products.forEach((product) => { %>
+        <%- include('partials/product-card', { product }) %>
+      <% }) %>
+    <% } else { %>
+      <div class="empty-state"><h2>No products found</h2><p>Try a different search or category.</p></div>
+    <% } %>
+  </div>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,16 @@
+<%- include('partials/header') %>
+<section class="success-screen">
+  <div class="container">
+    <div class="success-panel">
+      <i class="bi bi-check2-circle"></i>
+      <h1>Order confirmed</h1>
+      <p>Your Lumora order has been received and is now pending processing.</p>
+      <% if (order) { %>
+        <p class="order-code">Order ID: <%= order._id %></p>
+      <% } %>
+      <a class="btn btn-lumora" href="/my-orders">View order history</a>
+      <a class="btn btn-outline-lumora" href="/products">Keep shopping</a>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

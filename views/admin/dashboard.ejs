@@ -1,0 +1,20 @@
+<%- include('../partials/header') %>
+<section class="page-hero compact"><div class="container"><p class="eyebrow">Admin</p><h1>Control center</h1></div></section>
+<section class="container py-5">
+  <div class="row g-4 mb-4">
+    <div class="col-md-4"><div class="stat-card">Products <strong><%= productsCount %></strong></div></div>
+    <div class="col-md-4"><div class="stat-card">Orders <strong><%= ordersCount %></strong></div></div>
+    <div class="col-md-4"><div class="stat-card">Users <strong><%= usersCount %></strong></div></div>
+  </div>
+  <div class="d-flex gap-2 mb-4">
+    <a class="btn btn-lumora" href="/admin/products/new">Add product</a>
+    <a class="btn btn-outline-lumora" href="/admin/orders">View orders</a>
+  </div>
+  <div class="info-panel">
+    <h2>Recent orders</h2>
+    <% if (recentOrders.length) { %>
+      <% recentOrders.forEach((order) => { %><p><%= order.user ? order.user.name : 'Customer' %> ordered $<%= order.total.toFixed(2) %> <span class="status-pill"><%= order.status %></span></p><% }) %>
+    <% } else { %><p>No orders yet.</p><% } %>
+  </div>
+</section>
+<%- include('../partials/footer') %>

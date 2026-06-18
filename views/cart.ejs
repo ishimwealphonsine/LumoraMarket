@@ -1,0 +1,47 @@
+<%- include('partials/header') %>
+<section class="page-hero compact"><div class="container"><p class="eyebrow">Your bag</p><h1>Shopping cart</h1></div></section>
+<section class="container py-5">
+  <% if (cart.length) { %>
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <% cart.forEach((item) => { %>
+          <div class="cart-item">
+            <img src="<%= item.image %>" alt="<%= item.name %>" onerror="this.src='https://picsum.photos/seed/lumora-fallback/300/240'">
+            <div>
+              <h2 class="h5"><a href="/products/<%= item.slug %>"><%= item.name %></a></h2>
+              <p>$<%= item.price.toFixed(2) %></p>
+            </div>
+            <form action="/cart/update/<%= item.product %>" method="post" class="quantity-form">
+              <input class="form-control" type="number" name="quantity" min="1" value="<%= item.quantity %>">
+              <button class="btn btn-outline-lumora btn-sm" type="submit">Update</button>
+            </form>
+            <form action="/cart/remove/<%= item.product %>" method="post">
+              <button class="icon-danger" type="submit" aria-label="Remove item"><i class="bi bi-trash"></i></button>
+            </form>
+          </div>
+        <% }) %>
+      </div>
+      <div class="col-lg-4">
+        <aside class="summary-panel">
+          <h2 class="h4">Order summary</h2>
+          <p><span>Subtotal</span><strong>$<%= totals.subtotal.toFixed(2) %></strong></p>
+          <p><span>Shipping</span><strong>$<%= totals.shippingFee.toFixed(2) %></strong></p>
+          <p><span>Tax</span><strong>$<%= totals.tax.toFixed(2) %></strong></p>
+          <p class="total"><span>Total</span><strong>$<%= totals.total.toFixed(2) %></strong></p>
+          <div class="progress shipping-progress mb-3">
+            <div class="progress-bar" style="width: <%= Math.min(100, (totals.subtotal / 150) * 100) %>%"></div>
+          </div>
+          <p class="summary-note"><%= totals.shippingFee === 0 ? 'Free shipping unlocked.' : `Add $${(150 - totals.subtotal).toFixed(2)} more for free shipping.` %></p>
+          <a class="btn btn-lumora w-100" href="/orders/checkout">Checkout</a>
+          <a class="btn btn-outline-lumora w-100 mt-2" href="/products">Continue shopping</a>
+          <form action="/cart/clear" method="post">
+            <button class="btn btn-link text-danger w-100 mt-2" type="submit">Clear cart</button>
+          </form>
+        </aside>
+      </div>
+    </div>
+  <% } else { %>
+    <div class="empty-state"><h2>Your cart is empty</h2><p>Bring home something bright.</p><a class="btn btn-lumora" href="/products">Start shopping</a></div>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

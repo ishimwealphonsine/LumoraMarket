@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<section class="auth-page">
+  <form class="auth-card" action="/login" method="post">
+    <p class="eyebrow">Welcome back</p>
+    <h1>Login</h1>
+    <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+    <input class="form-control" type="email" name="email" value="<%= form.email || '' %>" placeholder="Email" required>
+    <input class="form-control" type="password" name="password" placeholder="Password" required>
+    <label class="form-check"><input class="form-check-input" type="checkbox"> Remember me</label>
+    <a class="small-link" href="/forgot-password">Forgot password?</a>
+    <button class="btn btn-lumora w-100" type="submit">Login</button>
+    <p>New here? <a href="/register">Create an account</a></p>
+  </form>
+</section>
+<%- include('partials/footer') %>

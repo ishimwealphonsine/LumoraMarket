@@ -1,0 +1,29 @@
+<%- include('../partials/header') %>
+<section class="page-hero compact"><div class="container"><p class="eyebrow">Admin</p><h1>Product management</h1></div></section>
+<section class="container py-5">
+  <a class="btn btn-lumora mb-4" href="/admin/products/new">Add product</a>
+  <div class="table-responsive lumora-table">
+    <table class="table align-middle">
+      <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th></th></tr></thead>
+      <tbody>
+        <% if (products.length) { %>
+          <% products.forEach((product) => { %>
+            <tr>
+              <td><img class="table-thumb" src="<%= product.image %>" alt=""> <%= product.name %></td>
+              <td><%= product.category %></td>
+              <td>$<%= product.price.toFixed(2) %></td>
+              <td><%= product.stock %></td>
+              <td class="text-end">
+                <a class="btn btn-outline-lumora btn-sm" href="/admin/products/<%= product._id %>/edit">Edit</a>
+                <form class="d-inline" action="/admin/products/<%= product._id %>?_method=DELETE" method="post"><button class="btn btn-sm btn-danger" type="submit">Delete</button></form>
+              </td>
+            </tr>
+          <% }) %>
+        <% } else { %>
+          <tr><td colspan="5" class="text-center py-4">No products yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</section>
+<%- include('../partials/footer') %>

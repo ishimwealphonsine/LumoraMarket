@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<section class="page-hero compact"><div class="container"><p class="eyebrow">History</p><h1>My orders</h1></div></section>
+<section class="container py-5">
+  <div class="table-responsive lumora-table">
+    <table class="table align-middle">
+      <thead><tr><th>Order</th><th>Date</th><th>Status</th><th>Total</th></tr></thead>
+      <tbody>
+        <% if (orders.length) { %>
+          <% orders.forEach((order) => { %>
+            <tr><td><%= order._id %></td><td><%= order.createdAt.toDateString() %></td><td><span class="status-pill"><%= order.status %></span></td><td>$<%= order.total.toFixed(2) %></td></tr>
+          <% }) %>
+        <% } else { %>
+          <tr><td colspan="4" class="text-center py-4">No orders yet.</td></tr>
+        <% } %>
+      </tbody>
+    </table>
+  </div>
+</section>
+<%- include('partials/footer') %>

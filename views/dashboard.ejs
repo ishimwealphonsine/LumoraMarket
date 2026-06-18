@@ -1,0 +1,19 @@
+<%- include('partials/header') %>
+<section class="page-hero compact"><div class="container"><p class="eyebrow">Account</p><h1>Welcome, <%= currentUser.name %></h1></div></section>
+<section class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-4"><div class="info-panel"><h2>Profile summary</h2><p><%= currentUser.email %></p><p>Preferred language: <%= currentUser.preferredLanguage %></p></div></div>
+    <div class="col-lg-8">
+      <div class="info-panel">
+        <h2>Recent orders</h2>
+        <% if (orders.length) { %>
+          <% orders.forEach((order) => { %><p><span><%= order._id %></span> <strong><%= order.status %></strong> $<%= order.total.toFixed(2) %></p><% }) %>
+        <% } else { %><p>No orders yet.</p><% } %>
+      </div>
+    </div>
+    <div class="col-md-4"><div class="stat-card">Pending <strong><%= orders.filter((order) => order.status === 'Pending').length %></strong></div></div>
+    <div class="col-md-4"><div class="stat-card">Wishlist <strong>Coming soon</strong></div></div>
+    <div class="col-md-4"><div class="stat-card">Recently viewed <strong>Coming soon</strong></div></div>
+  </div>
+</section>
+<%- include('partials/footer') %>

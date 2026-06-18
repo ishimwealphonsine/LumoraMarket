@@ -1,0 +1,8 @@
+node_modules/
+.env
+npm-debug.log*
+server.log
+server.err.log
+tmp-server*.log
+public/uploads/*
+!public/uploads/.gitkeep

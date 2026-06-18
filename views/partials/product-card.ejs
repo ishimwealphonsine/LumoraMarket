@@ -1,0 +1,27 @@
+<div class="col-sm-6 col-lg-3">
+  <article class="product-card h-100">
+    <div class="product-media">
+      <a href="/products/<%= product.slug %>" class="product-image">
+        <img src="<%= product.image %>" alt="<%= product.name %>" loading="lazy" onerror="this.src='https://picsum.photos/seed/lumora-fallback/900/700'">
+      </a>
+      <button class="wishlist-btn" type="button" data-product-id="<%= product._id %>" aria-label="Add to wishlist"><i class="bi bi-heart"></i></button>
+      <% if (product.isDeal) { %><span class="deal-ribbon">Deal</span><% } %>
+    </div>
+    <div class="product-body">
+      <p class="product-category"><%= product.category %></p>
+      <h3><a href="/products/<%= product.slug %>"><%= product.name %></a></h3>
+      <div class="rating"><i class="bi bi-star-fill"></i><%= product.rating %> <span>(<%= product.reviewsCount %>)</span></div>
+      <div class="price-row">
+        <% if (product.discountPrice) { %>
+          <strong>$<%= product.discountPrice.toFixed(2) %></strong><span>$<%= product.price.toFixed(2) %></span>
+        <% } else { %>
+          <strong>$<%= product.price.toFixed(2) %></strong>
+        <% } %>
+      </div>
+      <form action="/cart/add/<%= product._id %>" method="post" class="d-grid gap-2">
+        <button class="btn btn-lumora" type="submit"><i class="bi bi-bag-plus"></i> Add to cart</button>
+        <a class="btn btn-outline-lumora" href="/products/<%= product.slug %>">View details</a>
+      </form>
+    </div>
+  </article>
+</div>

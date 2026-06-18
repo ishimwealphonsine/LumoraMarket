@@ -1,0 +1,81 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <p class="eyebrow">Shop smarter. Live brighter.</p>
+        <h1>Discover Products That Match Your Lifestyle</h1>
+        <p class="hero-copy">Shop electronics, fashion, beauty, home essentials, and more from trusted sellers around the world.</p>
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn btn-lumora btn-lg" href="/products">Start Shopping</a>
+          <a class="btn btn-outline-lumora btn-lg" href="#deals">View Deals</a>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-showcase">
+          <div class="showcase-card main">
+            <span class="badge text-bg-dark">Curated pick</span>
+            <h2>Smart essentials with a premium glow.</h2>
+          </div>
+          <div class="showcase-card mini"><i class="bi bi-stars"></i><span>Verified sellers</span></div>
+          <div class="showcase-card mini mint"><i class="bi bi-truck"></i><span>Fast dispatch</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-band">
+  <div class="container">
+    <div class="section-heading">
+      <p class="eyebrow">Featured</p>
+      <h2>Editor-loved finds</h2>
+    </div>
+    <div class="row g-4">
+      <% (featured.length ? featured : products).slice(0, 4).forEach((product) => { %>
+        <%- include('partials/product-card', { product }) %>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="section-heading">
+    <p class="eyebrow">Categories</p>
+    <h2>Shop by mood and mission</h2>
+  </div>
+  <div class="category-grid">
+    <% ['Electronics', 'Fashion', 'Beauty', 'Home', 'Accessories', 'Fitness'].forEach((category, index) => { %>
+      <a class="category-card" href="/products?category=<%= category %>">
+        <i class="bi bi-<%= ['headphones','bag-heart','flower1','lamp','wallet2','activity'][index] %>"></i>
+        <span><%= category %></span>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="section-band dark" id="deals">
+  <div class="container">
+    <div class="section-heading light">
+      <p class="eyebrow">Flash deals</p>
+      <h2>Limited-time Lumora picks</h2>
+      <div class="countdown" data-countdown>04:00:00</div>
+    </div>
+    <div class="row g-4">
+      <% (deals.length ? deals : products).slice(0, 4).forEach((product) => { %>
+        <%- include('partials/product-card', { product }) %>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<section class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-4"><div class="info-panel"><i class="bi bi-shield-check"></i><h3>Trusted sellers</h3><p>Every listing is prepared for clear details, fair pricing, and support-ready service.</p></div></div>
+    <div class="col-lg-4"><div class="info-panel"><i class="bi bi-magic"></i><h3>Smart recommendations</h3><p>Discovery sections are ready for AI-enhanced personalization later.</p></div></div>
+    <div class="col-lg-4"><div class="info-panel"><i class="bi bi-chat-heart"></i><h3>Customer love</h3><p>"The shopping flow feels polished, fast, and beautifully simple."</p></div></div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

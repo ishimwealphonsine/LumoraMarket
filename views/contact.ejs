@@ -1,0 +1,29 @@
+<%- include('partials/header') %>
+<section class="page-hero compact"><div class="container"><p class="eyebrow">Contact</p><h1>We are here to help</h1></div></section>
+<section class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <div class="info-panel reveal">
+        <p class="eyebrow">Support desk</p>
+        <h2>Fast answers for bright shopping.</h2>
+        <p>Send product questions, order concerns, partnership ideas, or feedback. This demo stores no message yet, but the flow is wired and ready for a database-backed inbox.</p>
+        <div class="contact-list">
+          <span><i class="bi bi-envelope-heart"></i> hello@lumoramarket.com</span>
+          <span><i class="bi bi-clock-history"></i> Response target: 24 hours</span>
+          <span><i class="bi bi-shield-check"></i> Buyer safety first</span>
+        </div>
+      </div>
+    </div>
+    <div class="col-lg-7">
+      <form class="lumora-form reveal" action="/contact" method="post">
+        <h2 class="h4">Send a message</h2>
+        <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+        <input class="form-control" name="name" value="<%= form.name || '' %>" placeholder="Name" required>
+        <input class="form-control" type="email" name="email" value="<%= form.email || '' %>" placeholder="Email" required>
+        <textarea class="form-control" name="message" rows="5" placeholder="Message" required><%= form.message || '' %></textarea>
+        <button class="btn btn-lumora" type="submit">Send message</button>
+      </form>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,37 @@
+<%- include('partials/header') %>
+<section class="page-hero compact"><div class="container"><p class="eyebrow">Secure checkout</p><h1>Confirm your order</h1></div></section>
+<section class="container py-5">
+  <div class="row g-4">
+    <div class="col-lg-7">
+      <form class="lumora-form" action="/orders/checkout" method="post">
+        <h2 class="h4">Shipping address</h2>
+        <% if (error) { %><div class="alert alert-danger"><%= error %></div><% } %>
+        <div class="row g-3">
+          <div class="col-md-6"><input class="form-control" name="fullName" value="<%= form.fullName || currentUser.name || '' %>" placeholder="Full name" required></div>
+          <div class="col-md-6"><input class="form-control" name="phone" value="<%= form.phone || '' %>" placeholder="Phone number" required></div>
+          <div class="col-12"><input class="form-control" name="address" value="<%= form.address || '' %>" placeholder="Street address" required></div>
+          <div class="col-md-4"><input class="form-control" name="city" value="<%= form.city || '' %>" placeholder="City" required></div>
+          <div class="col-md-4"><input class="form-control" name="country" value="<%= form.country || '' %>" placeholder="Country" required></div>
+          <div class="col-md-4"><input class="form-control" name="postalCode" value="<%= form.postalCode || '' %>" placeholder="Postal code"></div>
+        </div>
+        <h2 class="h4 mt-4">Payment method</h2>
+        <div class="payment-options">
+          <% ['Card payment', 'Mobile Money', 'PayPal', 'Cash on Delivery'].forEach((method, index) => { %>
+            <label><input type="radio" name="paymentMethod" value="<%= method %>" <%= (form.paymentMethod ? form.paymentMethod === method : index === 0) ? 'checked' : '' %>> <%= method %></label>
+          <% }) %>
+        </div>
+        <button class="btn btn-lumora btn-lg mt-4" type="submit">Confirm order</button>
+      </form>
+    </div>
+    <div class="col-lg-5">
+      <aside class="summary-panel">
+        <h2 class="h4">Order summary</h2>
+        <% cart.forEach((item) => { %>
+          <p><span><%= item.name %> x <%= item.quantity %></span><strong>$<%= (item.price * item.quantity).toFixed(2) %></strong></p>
+        <% }) %>
+        <p class="total"><span>Total</span><strong>$<%= totals.total.toFixed(2) %></strong></p>
+      </aside>
+    </div>
+  </div>
+</section>
+<%- include('partials/footer') %>
